@@ -1,0 +1,35 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: tools-provider-math
+
+dubbo:
+  application:
+    qos-enable: false
+    name: ${spring.application.name}
+  registry:
+    address: nacos://127.0.0.1:8848
+  protocol:
+    name: tri
+    port: -1
+  scan:
+    base-packages: io.github.oalles
+
+remote-tools:
+  provider:
+    enabled: true
+    discovery-service-name: remote-tools-provider
+    data-id-pattern: tools-catalog::{appName}
+    allow:
+      - "math-*"
+    nacos:
+      group: tools
+#    allowed-package-prefixes:
+#      - io.github.oalles.remotetools
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

@@ -1,0 +1,41 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: agent-with-remote-tools
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4o}
+          temperature: 0.7
+
+dubbo:
+  registry:
+    address: nacos://127.0.0.1:8848
+  protocol:
+    name: tri
+  scan:
+    base-packages: io.github.oalles
+
+remote-tools:
+  stub:
+    enabled: true
+    discovery-service-name: remote-tools-provider
+    nacos:
+      group: tools
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+logging:
+  level:
+    root: INFO
+    io.github.oalles: DEBUG
+    org.springframework.ai: DEBUG
+    org.springframework.ai.openai: DEBUG
